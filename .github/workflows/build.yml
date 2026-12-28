@@ -13,6 +13,7 @@ jobs:
         with:
           gradle-version: '8.11.1'
       - run: unzip -o '*.zip' -d app
+      - run: sed -i 's/Process p = new/java.lang.Process p = new/' app/src/main/java/app/taplap/Float.java
       - run: gradle assembleDebug
         working-directory: app
       - uses: actions/upload-artifact@v4
